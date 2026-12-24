@@ -630,37 +630,34 @@
       .projects-grid>.project:nth-child(6){grid-column:1/span 6;margin-top:0}
     }
   
-    /* Selected work: square-cut tiles at the former slider's ratio; hover floods the tile with the brand colour and its logo */
-    .works{background:var(--white);color:var(--black);padding:clamp(100px,10vw,170px) 0 clamp(70px,6vw,110px)}
-    .wk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin:clamp(40px,5vw,84px) 0 clamp(54px,6vw,104px)}
-    .wk-head .section-heading{margin:0}
-    .wk-head em{font-weight:400;font-style:italic;letter-spacing:-.07em}
-    .wk-head p{margin:0;max-width:400px;color:#444;font-size:clamp(14px,1.2vw,17px);line-height:1.75;word-break:keep-all}
-    .wk-head small{display:block;margin-top:10px;font-size:12px;color:#6f6f6d}
-    .wk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(44px,4.6vw,80px) clamp(12px,1.4vw,24px)}
-    .wk{display:flex;flex-direction:column;min-width:0;color:var(--black);text-decoration:none}
-    .wk figure{position:relative;margin:0;overflow:hidden;background:#e9e9e8;aspect-ratio:.775}
+    /* Selected work: the hero's language. White one-colour marks on black, checkered edge to edge with photos; the brand colour floods in */
+    .works{background:var(--black);color:var(--white);padding:clamp(84px,9vw,150px) 0 0}
+    .works .section-meta{align-items:flex-start}
+    .works .section-meta span:first-child{color:var(--acid)}
+    .works .section-meta span:last-child{color:#a3a39f;text-align:right;line-height:1.55}
+    .wk-title{margin:clamp(20px,3.2vw,48px) 0 clamp(56px,7vw,120px);font-size:clamp(38px,5.2vw,90px);font-weight:800;line-height:1.2;letter-spacing:-.05em;word-break:keep-all}
+    .wk-grid{display:grid;grid-template-columns:1fr 1fr}
+    .wk{display:grid;grid-template-columns:1fr 1fr;min-width:0;color:var(--white);text-decoration:none}
+    .wk>*{aspect-ratio:.775;min-width:0;overflow:hidden}
+    .wk:nth-child(4n+3) .wk-mark,.wk:nth-child(4n+4) .wk-mark{order:2}
+    .wk figure{margin:0;background:#161616}
     .wk img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.75,.2,1)}
     .wk-ourie img{object-position:50% 48%}.wk-dayshift img{object-position:left center}.wk-yumday img{object-position:50% 47%}.wk-folden img{object-position:86% center}
-    .wk-plate{position:absolute;inset:0;display:grid;place-items:center;background:var(--c);color:#070707;clip-path:inset(100% 0 0 0);transition:clip-path .6s cubic-bezier(.7,0,.15,1)}
-    .wk-yumday .wk-plate,.wk-dayshift .wk-plate{color:#fff}
-    .wk-plate svg{width:64%;height:40%;fill:currentColor;transform:translateY(40px);transition:transform .75s cubic-bezier(.2,.75,.2,1)}
-    .wk-cap{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:clamp(10px,1vw,18px);margin-top:18px}
-    .wk-cap .serif{font-size:clamp(16px,1.3vw,22px);color:#6f6f6d}
-    .wk-name{font-size:clamp(28px,2.7vw,50px);font-weight:900;line-height:1;letter-spacing:-.065em;white-space:nowrap}
-    .wk-cat{font:700 11px/1.3 'Space Grotesk',sans-serif;letter-spacing:.08em;text-align:right;color:#555}
-    .wk:focus-visible{outline:3px solid var(--black);outline-offset:8px}
-    .wk:focus-visible .wk-plate{clip-path:inset(0)}.wk:focus-visible .wk-plate svg{transform:none}
-    @media(hover:hover) and (pointer:fine){
-      .wk:hover .wk-plate{clip-path:inset(0)}.wk:hover .wk-plate svg{transform:none}.wk:hover img{transform:scale(1.05)}
-      body:has(.wk:hover) .ordi-pointer.is-action .ordi-pointer-disc{width:76px;height:76px;background:#070707;border-color:#070707}body:has(.wk:hover) .ordi-pointer-label{color:#fff;font-size:11px}
-    }
-    @media(min-width:761px){.wk-cap{row-gap:9px;grid-template-columns:auto 1fr}.wk-cat{grid-column:2;text-align:left}}
+    .wk-mark{position:relative;isolation:isolate;display:grid;place-items:center;transition:color .35s .08s}
+    .wk-mark:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.15,1)}
+    .wk-mark svg{width:74%;height:38%;fill:currentColor;transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+    .wk-no,.wk-cap{position:absolute;left:clamp(12px,1.6vw,28px);font:700 clamp(10px,.8vw,13px)/1.5 'Space Grotesk',sans-serif;letter-spacing:.08em}
+    .wk-no{top:clamp(12px,1.5vw,26px)}
+    .wk-cap{bottom:clamp(12px,1.5vw,26px);right:clamp(12px,1.6vw,28px)}.wk-cap b{display:block}
+    .wk:focus-visible{outline:3px solid var(--acid);outline-offset:-3px}
+    .wk.is-lit .wk-mark,.wk:focus-visible .wk-mark{color:#070707}
+    .wk-yumday.is-lit .wk-mark,.wk-dayshift.is-lit .wk-mark,.wk-yumday:focus-visible .wk-mark,.wk-dayshift:focus-visible .wk-mark{color:#fff}
+    .wk.is-lit .wk-mark:before,.wk:focus-visible .wk-mark:before{transform:none}
+    .wk.is-lit .wk-mark svg{transform:scale(1.07)}.wk.is-lit img{transform:scale(1.05)}
+    @media(hover:hover) and (pointer:fine){body:has(.wk:hover) .ordi-pointer.is-action .ordi-pointer-disc{width:76px;height:76px;background:#070707;border-color:#070707}body:has(.wk:hover) .ordi-pointer-label{color:#fff;font-size:11px}}
     @media(max-width:760px){
-      .wk-head{flex-direction:column;align-items:flex-start;gap:24px}
-      .wk-grid{grid-template-columns:1fr;gap:44px}
-      .wk figure{aspect-ratio:.92}.wk-cap{grid-template-columns:auto 1fr auto}.wk-cat{grid-column:auto;text-align:right}.wk-name{font-size:34px}
-      .wk-cap{margin-top:14px}.wk-cat{font-size:10px}
+      .wk-title{font-size:clamp(28px,9vw,54px)}
+      .wk-grid{grid-template-columns:1fr}.wk .wk-mark{order:0}.wk:nth-child(even) .wk-mark{order:2}
     }
     /* Hero: large logo marquee */
     .hero{min-height:max(100svh,600px)}
@@ -728,18 +725,16 @@
     </section>
     <section id="work" class="works" aria-labelledby="work-heading">
       <div class="wrap">
-        <div class="section-meta eyebrow" data-reveal><span>(02) — CURATED PORTFOLIO</span><span>© 2026 / STUDIO ORDI</span></div>
-        <div class="wk-head"><h2 class="section-heading display" id="work-heading" data-reveal>SELECTED<br><em class="serif">work</em><span class="acid">.</span></h2>
-        <p data-reveal>패션과 뷰티부터 커피, F&amp;B, 가구와 호스피탈리티까지. 단 하나의 공식이 아닌 브랜드마다 고유한 시각 언어를 만듭니다.<small>All works are self-initiated concept projects.</small></p></div>
-        <div class="wk-grid">
-          <a href="#project-noveil" class="wk wk-noveil lm-noveil" data-reveal aria-label="NOVEIL 포트폴리오 보기"><figure><img src="assets/noveil-fragrance.webp" alt="NOVEIL 로고가 적용된 향수 매장 디스플레이" loading="lazy"><span class="wk-plate" aria-hidden="true"><svg viewBox="0 0 488 131"><use href="#m-noveil"/></svg></span></figure><div class="wk-cap"><span class="serif">(01)</span><span class="wk-name">NOVEIL</span><span class="wk-cat">FASHION / IDENTITY</span></div></a>
-          <a href="#project-ourie" class="wk wk-ourie lm-ourie" data-reveal aria-label="OURIÉ 포트폴리오 보기"><figure><img src="assets/ourie-serum.webp" alt="로즈빛 세럼 보틀의 OURIÉ 뷰티 브랜딩" loading="lazy"><span class="wk-plate" aria-hidden="true"><svg viewBox="0 0 1283 369"><use href="#m-ourie"/></svg></span></figure><div class="wk-cap"><span class="serif">(02)</span><span class="wk-name">OURIÉ</span><span class="wk-cat">BEAUTY / IDENTITY</span></div></a>
-          <a href="#project-dayshift" class="wk wk-dayshift lm-dayshift" data-reveal aria-label="DAYSHIFT 포트폴리오 보기"><figure><img src="assets/dayshift-store.webp" alt="블루 사인이 적용된 DAYSHIFT 에스프레소 바 외관" loading="lazy"><span class="wk-plate" aria-hidden="true"><svg viewBox="0 0 520 417"><use href="#m-dayshift"/></svg></span></figure><div class="wk-cap"><span class="serif">(03)</span><span class="wk-name">DAYSHIFT</span><span class="wk-cat">ESPRESSO BAR / IDENTITY</span></div></a>
-          <a href="#project-yumday" class="wk wk-yumday lm-yumday" data-reveal aria-label="YUMDAY 포트폴리오 보기"><figure><img src="assets/yumday-bottles.webp" alt="세 가지 소스병에 적용된 YUMDAY 브랜딩" loading="lazy"><span class="wk-plate" aria-hidden="true"><svg viewBox="0 0 866 328"><use href="#m-yumday"/></svg></span></figure><div class="wk-cap"><span class="serif">(04)</span><span class="wk-name">YUMDAY</span><span class="wk-cat">F&amp;B / PACKAGING</span></div></a>
-          <a href="#project-folden" class="wk wk-folden lm-folden" id="folden-extra" data-reveal aria-label="FOLDEN 포트폴리오 보기"><figure><img src="assets/folden-furniture.webp" alt="FOLDEN 가구 쇼룸과 벽면 로고" loading="lazy"><span class="wk-plate" aria-hidden="true"><svg viewBox="0 0 379 280"><use href="#m-folden"/></svg></span></figure><div class="wk-cap"><span class="serif">(05)</span><span class="wk-name">FOLDEN</span><span class="wk-cat">FURNITURE / IDENTITY</span></div></a>
-          <a href="#project-nue-stay" class="wk wk-nue lm-nue" id="nue-stay-extra" data-reveal aria-label="NUÉ STAY 포트폴리오 보기"><figure><img src="assets/nue-stay-stationery.webp" alt="NUÉ STAY 카드키와 스테이셔너리" loading="lazy"><span class="wk-plate" aria-hidden="true"><svg viewBox="0 0 457 473"><use href="#m-nue"/></svg></span></figure><div class="wk-cap"><span class="serif">(06)</span><span class="wk-name">NUÉ STAY</span><span class="wk-cat">HOSPITALITY / IDENTITY</span></div></a>
-        </div>
-        <div class="editorial-rail" data-reveal><span><span id="portfolio-count">06 SELECTED PROJECTS</span></span><span class="serif" style="font-size:25px;font-weight:400;letter-spacing:-.08em">Independent & intentional.</span><span>SCROLL TO EXPLORE ↓</span></div>
+        <div class="section-meta eyebrow" data-reveal><span>(02) — SELECTED WORK</span><span>06 PROJECTS<br>SELF-INITIATED CONCEPTS</span></div>
+        <h2 class="wk-title" id="work-heading" data-reveal>브랜드마다 고유한<br>시각 언어를 만듭니다.</h2>
+      </div>
+      <div class="wk-grid">
+          <a href="#project-noveil" class="wk wk-noveil lm-noveil" aria-label="NOVEIL 포트폴리오 보기"><span class="wk-mark"><span class="wk-no">(01)</span><svg viewBox="0 0 488 131" aria-hidden="true"><use href="#m-noveil"/></svg><span class="wk-cap"><b>NOVEIL</b>FASHION / IDENTITY</span></span><figure><img src="assets/noveil-fragrance.webp" alt="NOVEIL 로고가 적용된 향수 매장 디스플레이" loading="lazy"></figure></a>
+          <a href="#project-ourie" class="wk wk-ourie lm-ourie" aria-label="OURIÉ 포트폴리오 보기"><span class="wk-mark"><span class="wk-no">(02)</span><svg viewBox="0 0 1283 369" aria-hidden="true"><use href="#m-ourie"/></svg><span class="wk-cap"><b>OURIÉ</b>BEAUTY / IDENTITY</span></span><figure><img src="assets/ourie-serum.webp" alt="로즈빛 세럼 보틀의 OURIÉ 뷰티 브랜딩" loading="lazy"></figure></a>
+          <a href="#project-dayshift" class="wk wk-dayshift lm-dayshift" aria-label="DAYSHIFT 포트폴리오 보기"><span class="wk-mark"><span class="wk-no">(03)</span><svg viewBox="0 0 520 417" aria-hidden="true"><use href="#m-dayshift"/></svg><span class="wk-cap"><b>DAYSHIFT</b>ESPRESSO BAR / IDENTITY</span></span><figure><img src="assets/dayshift-store.webp" alt="블루 사인이 적용된 DAYSHIFT 에스프레소 바 외관" loading="lazy"></figure></a>
+          <a href="#project-yumday" class="wk wk-yumday lm-yumday" aria-label="YUMDAY 포트폴리오 보기"><span class="wk-mark"><span class="wk-no">(04)</span><svg viewBox="0 0 866 328" aria-hidden="true"><use href="#m-yumday"/></svg><span class="wk-cap"><b>YUMDAY</b>F&amp;B / PACKAGING</span></span><figure><img src="assets/yumday-bottles.webp" alt="세 가지 소스병에 적용된 YUMDAY 브랜딩" loading="lazy"></figure></a>
+          <a href="#project-folden" class="wk wk-folden lm-folden" id="folden-extra" aria-label="FOLDEN 포트폴리오 보기"><span class="wk-mark"><span class="wk-no">(05)</span><svg viewBox="0 0 379 280" aria-hidden="true"><use href="#m-folden"/></svg><span class="wk-cap"><b>FOLDEN</b>FURNITURE / IDENTITY</span></span><figure><img src="assets/folden-furniture.webp" alt="FOLDEN 가구 쇼룸과 벽면 로고" loading="lazy"></figure></a>
+          <a href="#project-nue-stay" class="wk wk-nue lm-nue" id="nue-stay-extra" aria-label="NUÉ STAY 포트폴리오 보기"><span class="wk-mark"><span class="wk-no">(06)</span><svg viewBox="0 0 457 473" aria-hidden="true"><use href="#m-nue"/></svg><span class="wk-cap"><b>NUÉ STAY</b>HOSPITALITY / IDENTITY</span></span><figure><img src="assets/nue-stay-stationery.webp" alt="NUÉ STAY 카드키와 스테이셔너리" loading="lazy"></figure></a>
       </div>
     </section>
     <section class="manifesto" id="studio" aria-labelledby="studio-heading">
@@ -1110,9 +1105,11 @@
       const gallery=document.getElementById('detail-gallery');gallery.replaceChildren();p.gallery.forEach(([src,alt])=>{const figure=document.createElement('figure');const image=document.createElement('img');image.src=src;image.alt=alt;image.loading='lazy';figure.append(image);gallery.append(figure)});
       home.hidden=true;detail.hidden=false;document.body.classList.add('project-open');closeMenu();window.scrollTo({top:0,behavior:'auto'});document.title=`${p.name} — STUDIO ORDI`;return true;
     }
-    function showHome(target){home.hidden=false;detail.hidden=true;document.body.classList.remove('project-open');document.title='로고 디자인 · 카페 로고 제작 · 브랜드 로고 디자인 | STUDIO ORDI';closeMenu();if(target==='inquiry')setInquiryOpen(true,{animate:false});if(target){requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({behavior:'auto',block:'start'}))}else window.scrollTo({top:0,behavior:'auto'})}
+    function showHome(target){home.hidden=false;detail.hidden=true;document.body.classList.remove('project-open');document.title='로고 디자인 · 카페 로고 제작 · 브랜드 로고 디자인 | STUDIO ORDI';closeMenu();if(target==='inquiry')setInquiryOpen(true,{animate:false});const y=history.state?.homeY;if(y!=null){window.scrollTo({top:y,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))}else if(target){requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({behavior:'auto',block:'start'}))}else window.scrollTo({top:0,behavior:'auto'})}
     function route(){const hash=decodeURIComponent(window.location.hash.slice(1));if(hash.startsWith('project-')&&renderProject(hash.slice(8)))return;showHome(hash||'top')}
     window.addEventListener('hashchange',route);route();
+    // Remember where the visitor left the home page, so Back returns there.
+    document.addEventListener('click',e=>{if(!home.hidden&&e.target.closest?.('a[href^="#project-"]')){history.replaceState({homeY:window.scrollY},'');history.scrollRestoration='manual'}});
     // Reveal content progressively without hiding anything from reduced-motion users.
     if(reducedMotion||!('IntersectionObserver' in window)){document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('visible'))}
     else{const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.08,rootMargin:'0px 0px 35px 0px'});document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el))}
@@ -1145,6 +1142,13 @@
       });
     }
 
+    // Selected work: brand colour on hover; on touch screens, the pair crossing mid-screen lights up.
+    (()=>{
+      const cards=document.querySelectorAll('.wk'),hoverable=window.matchMedia('(hover:hover) and (pointer:fine)');
+      cards.forEach(c=>{c.addEventListener('pointerenter',e=>{if(hoverable.matches&&e.pointerType==='mouse')c.classList.add('is-lit')});c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')c.classList.remove('is-lit')})});
+      let q=0;const mid=()=>{q=0;if(hoverable.matches)return;const y=innerHeight/2;cards.forEach(c=>{const b=c.getBoundingClientRect();c.classList.toggle('is-lit',b.top<=y&&b.bottom>y&&b.width>innerWidth*.6)})};
+      addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(mid)},{passive:true});mid();
+    })();
     // Logo marquee: drifts on its own, can be dragged/flicked, eases down (never freezes) on hover.
     (()=>{
       const box=document.querySelector('.logo-marquee'),run=box?.querySelector('.logo-run');if(!run)return;
