@@ -658,6 +658,59 @@
       .wk-title{font-size:clamp(28px,9vw,54px)}
       .wk-grid{grid-template-columns:1fr}.wk .wk-mark{order:0}.wk:nth-child(even) .wk-mark{order:2}
     }
+    /* Studio, process, services: same rules as the hero and selected work */
+    .manifesto .section-meta,.process .section-meta,.services .section-meta{align-items:flex-start}
+    .manifesto .section-meta span:last-child,.process .section-meta span:last-child,.services .section-meta span:last-child{text-align:right;line-height:1.55}
+    .process .section-meta span:last-child,.services .section-meta span:last-child{color:#6f6f6d}
+    .manifesto,.process,.services{padding:clamp(84px,9vw,150px) 0 0}
+    .process h2.wk-title{margin:clamp(20px,3.2vw,48px) 0 clamp(56px,7vw,120px);font-size:clamp(38px,5.2vw,90px);font-weight:800;line-height:1.2;letter-spacing:-.05em}
+    .manifesto{padding-bottom:clamp(64px,6.5vw,110px)}
+    .manifesto .wk-title{position:relative;margin-bottom:clamp(90px,13vw,230px)}
+    .manifesto-bottom{display:block}
+    .manifesto-bottom p{margin-left:auto;max-width:none;width:50%;font-size:clamp(17px,1.65vw,27px);font-weight:600;line-height:1.6;letter-spacing:-.03em}
+    .st-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+    .st{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;aspect-ratio:.96;padding:clamp(18px,1.9vw,34px);background:var(--black);color:var(--white);transition:color .35s .08s}
+    .st:nth-child(2){background:#ededeb;color:var(--black)}
+    .st:before,.package-card:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acid);transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.15,1)}
+    .st .wk-no{left:clamp(18px,1.9vw,34px);top:clamp(16px,1.7vw,30px)}
+    .st h3{margin:0;font-size:clamp(40px,5.2vw,100px);font-weight:900;line-height:1;letter-spacing:-.075em}
+    .st p{position:absolute;left:clamp(18px,1.9vw,34px);right:clamp(18px,1.9vw,34px);bottom:clamp(18px,1.9vw,34px);margin:0;max-width:440px;font-size:clamp(14px,1.1vw,18px);line-height:1.7;word-break:keep-all}
+    .st.is-lit{color:var(--black)}.st.is-lit:before{transform:none}
+    .services{background:var(--white)}
+    .packages-grid{gap:0}
+    .package-card{position:relative;isolation:isolate;overflow:hidden;min-height:0;padding:clamp(22px,2.4vw,44px);background:#ededeb;outline:0;transition:color .35s .08s}
+    .package-card:nth-child(2){background:#dededb}
+    .package-card h3{margin:clamp(44px,5vw,90px) 0 14px;font-size:clamp(24px,2vw,36px);line-height:1;letter-spacing:-.06em}
+    .package-card h3 .acid{color:inherit}
+    .package-price{font-size:clamp(50px,5.4vw,104px);letter-spacing:-.075em;white-space:nowrap}.package-price small{font-size:.32em}
+    .package-card ul{margin:clamp(30px,3vw,54px) 0 clamp(44px,5vw,90px);font-size:clamp(14px,1.1vw,18px);border-color:currentColor}
+    .package-card.featured ul{border-color:currentColor}
+    .package-card li:before,.package-card.featured li:before{background:currentColor}
+    .package-link{padding-top:20px;padding-bottom:20px;font-size:11px}
+    @media(hover:hover) and (pointer:fine){
+      .package-card:hover{transform:none;box-shadow:none;outline:0;color:var(--black)}.package-card.featured:hover{box-shadow:none;outline:0}
+      .package-card:hover:before{transform:none}
+      .package-card:hover .package-link{transform:none;background:var(--black);border-color:var(--black);color:var(--white)}
+    }
+    .services-addon{margin-top:0;padding:clamp(30px,3vw,52px) 0}
+    .faq-head{padding-top:clamp(84px,9vw,150px)}
+    .faq{display:block;margin:0}
+    .faq-items details,.faq-items details:first-child{border:0;border-top:1px solid var(--black);transition:background .3s}
+    .faq-items summary,.faq-items details p{padding-left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+    .faq-items summary{padding-top:clamp(22px,2.2vw,40px);padding-bottom:clamp(22px,2.2vw,40px);font-size:clamp(18px,2.1vw,38px);font-weight:800;letter-spacing:-.045em}
+    .faq-items summary span{font-size:1.3em;line-height:1}
+    .faq-items details p{padding-bottom:clamp(28px,3vw,54px);font-size:clamp(15px,1.25vw,20px);color:var(--black)}.faq-items details p:after{content:"";display:block}
+    .faq-items details[open]{background:var(--acid)}
+    .faq-items summary:focus-visible{outline:3px solid var(--black);outline-offset:-3px}
+    @media(hover:hover) and (pointer:fine){.faq-items details:hover{background:var(--acid)}.faq-items summary:hover{padding-left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}.faq-items summary:hover span{color:inherit}}
+    @media(min-width:761px) and (max-width:1000px){.st{aspect-ratio:.76}}
+    @media(max-width:900px){.packages-grid{grid-template-columns:1fr}.package-card.featured{grid-column:auto}}
+    @media(max-width:760px){
+      .process h2.wk-title{font-size:clamp(28px,9vw,54px)}
+      .manifesto-bottom p{width:auto}
+      .st-grid{grid-template-columns:1fr}.st{aspect-ratio:1.12}.st h3{font-size:clamp(48px,15.5vw,96px)}.st p{font-size:15px}
+      .package-card{padding:24px 20px 28px}.package-card h3{margin:44px 0 12px;font-size:26px}.package-price{font-size:clamp(56px,17vw,96px)}
+    }
     /* Hero: large logo marquee */
     .hero{min-height:max(100svh,600px)}
     .hero .hero-main{flex:none;padding-top:clamp(20px,3.4svh,54px)}
@@ -739,18 +792,20 @@
     <section class="manifesto" id="studio" aria-labelledby="studio-heading">
       <svg class="ordi-spark manifesto-spark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M8 47.4 L50 48.45 L92 47.4 L92 52.6 L50 51.55 L8 52.6 Z"/><path d="M8 47.4 L50 48.45 L92 47.4 L92 52.6 L50 51.55 L8 52.6 Z" transform="rotate(45 50 50)"/><path d="M8 47.4 L50 48.45 L92 47.4 L92 52.6 L50 51.55 L8 52.6 Z" transform="rotate(90 50 50)"/><path d="M8 47.4 L50 48.45 L92 47.4 L92 52.6 L50 51.55 L8 52.6 Z" transform="rotate(135 50 50)"/></g></svg>
       <div class="wrap">
-        <div class="section-meta eyebrow" data-reveal><span>(03) — THE STUDIO</span><span>OUR POINT OF VIEW ↗</span></div>
-        <h2 class="manifesto-title display" id="studio-heading" data-reveal>LESS<br>ORDINARY<span class="serif">,</span><br>MORE <span class="serif">you.</span></h2>
-        <div class="manifesto-bottom" data-reveal><strong>우리는 브랜드를 단순히 예쁘게 만드는 것보다, 기억에 남게 만드는 일을 고민합니다.</strong><p>Studio Ordi는 브랜드의 태도와 이야기를 시각 언어로 번역하는 독립 그래픽 디자인 스튜디오입니다. 정해진 공식보다 선명한 개성, 화려한 장식보다 분명한 의도를 중요하게 생각합니다.</p></div>
+        <div class="section-meta eyebrow" data-reveal><span>(03) — THE STUDIO</span><span>LESS ORDINARY,<br>MORE YOU.</span></div>
+        <h2 class="wk-title" id="studio-heading" data-reveal>단순히 예쁘기보다,<br>기억에 남게 만듭니다.</h2>
+        <div class="manifesto-bottom" data-reveal><p>Studio Ordi는 브랜드의 태도와 이야기를 시각 언어로 번역하는 독립 그래픽 디자인 스튜디오입니다. 정해진 공식보다 선명한 개성, 화려한 장식보다 분명한 의도를 중요하게 생각합니다.</p></div>
       </div>
     </section>
     <section class="process" id="process" aria-labelledby="process-heading">
       <div class="wrap">
-        <div class="section-meta eyebrow" data-reveal><span>(04) — OUR APPROACH</span><span>THOUGHTFUL DESIGN, END TO END</span></div>
-        <div class="process-top" data-reveal><h2 id="process-heading" class="display">DESIGN<br>WITH <span class="serif" style="text-transform:none;letter-spacing:-.08em">intent.</span></h2><p>좋은 아이덴티티는 멋진 이미지 한 장이 아니라, 브랜드를 정확하게 이해하는 과정에서 시작됩니다.</p></div>
-        <div class="step" data-reveal><span class="number serif">(01)</span><h3>DISCOVER.</h3><p>브랜드의 배경, 목표, 타깃과 취향을 듣고 핵심 메시지를 정리합니다. 무엇을 표현할지부터 함께 발견합니다.</p></div>
-        <div class="step" data-reveal><span class="number serif">(02)</span><h3>DESIGN.</h3><p>브랜드만의 로고 콘셉트를 시각화하고 컬러, 형태, 사용 환경과 확장성을 검토합니다.</p></div>
-        <div class="step" data-reveal><span class="number serif">(03)</span><h3>REFINE.</h3><p>선택한 방향을 다듬고 합의된 범위의 최종 파일을 전달합니다. 실제 납품 항목과 수정 범위는 상품 안내를 따릅니다.</p></div>
+        <div class="section-meta eyebrow" data-reveal><span>(04) — OUR APPROACH</span><span>DESIGN<br>WITH INTENT.</span></div>
+        <div class="tt" data-reveal><h2 class="wk-title" id="process-heading">브랜드를 이해하는<br>과정에서 시작됩니다.</h2></div>
+      </div>
+      <div class="st-grid">
+        <div class="st"><span class="wk-no">(01)</span><h3>DISCOVER.</h3><p>브랜드의 배경, 목표, 타깃과 취향을 듣고 핵심 메시지를 정리합니다. 무엇을 표현할지부터 함께 발견합니다.</p></div>
+        <div class="st"><span class="wk-no">(02)</span><h3>DESIGN.</h3><p>브랜드만의 로고 콘셉트를 시각화하고 컬러, 형태, 사용 환경과 확장성을 검토합니다.</p></div>
+        <div class="st"><span class="wk-no">(03)</span><h3>REFINE.</h3><p>선택한 방향을 다듬고 합의된 범위의 최종 파일을 전달합니다. 실제 납품 항목과 수정 범위는 상품 안내를 따릅니다.</p></div>
       </div>
     </section>
     <div class="marquee" aria-label="DIFFERENT BY DESIGN — STUDIO ORDI">
@@ -761,43 +816,43 @@
     </div>
     <section class="services" id="services" aria-labelledby="services-heading">
       <div class="wrap">
-        <div class="section-meta eyebrow" data-reveal><span>(05) — SERVICES &amp; PRICING</span><span>THE RIGHT FIT FOR YOUR BRAND</span></div>
-        <div class="services-top" data-reveal><h2 id="services-heading" class="display">WHAT YOU<br><span class="serif">get.</span><span class="acid">•</span></h2><p>브랜드의 시작점에 맞는 구성을 선택하세요.<br>로고 디자인부터 브랜드 아이덴티티까지, 필요한 범위를 명확하게 안내합니다.</p></div>
+        <div class="section-meta eyebrow" data-reveal><span>(05) — SERVICES &amp; PRICING</span><span>WHAT<br>YOU GET.</span></div>
+        <h2 class="wk-title" id="services-heading" data-reveal>브랜드에 맞는<br>구성을 선택하세요.</h2>
+      </div>
         <div class="packages-grid">
-          <article class="package-card" data-reveal>
+          <article class="package-card">
             <div class="package-meta eyebrow"><span>(01) — STANDARD</span><span>LOGO DESIGN</span></div>
-            <h3>LOGO<br>BASIC<span class="acid">.</span></h3>
+            <h3>LOGO BASIC<span class="acid">.</span></h3>
             <div class="package-price">49,000<small>원</small></div>
             <ul><li>로고 시안 1종</li><li>수정 5회</li><li>PNG · JPG · 원본파일 제공</li><li>작업 기간 1일</li></ul>
             <a href="#inquiry" class="pill outline-dark package-link" data-package="STANDARD — LOGO BASIC">INQUIRE ABOUT STANDARD <span class="icon-arrow">↓</span></a>
           </article>
-          <article class="package-card" data-reveal>
+          <article class="package-card">
             <div class="package-meta eyebrow"><span>(02) — DELUXE</span><span>BRAND SIGNATURE</span></div>
-            <h3>BRAND<br>SIGNATURE<span class="acid">.</span></h3>
+            <h3>BRAND SIGNATURE<span class="acid">.</span></h3>
             <div class="package-price">109,000<small>원</small></div>
             <ul><li>로고 시안 2종</li><li>수정 10회</li><li>기본형 / 가로형 / 단색형</li><li>브랜드 컬러 제안</li><li>응용 디자인</li><li>PNG · JPG · 원본파일 제공</li><li>작업 기간 2일</li></ul>
             <a href="#inquiry" class="pill outline-dark package-link" data-package="DELUXE — BRAND SIGNATURE">INQUIRE ABOUT DELUXE <span class="icon-arrow">↓</span></a>
           </article>
-          <article class="package-card featured" data-reveal>
+          <article class="package-card featured">
             <div class="package-meta eyebrow"><span>(03) — PREMIUM</span><span>BRAND IDENTITY</span></div>
-            <h3>BRAND<br>IDENTITY<span class="acid">.</span></h3>
+            <h3>BRAND IDENTITY<span class="acid">.</span></h3>
             <div class="package-price">209,000<small>원</small></div>
             <ul><li>로고 시안 3종</li><li>수정 15회</li><li>기본형 / 가로형 / 단색형</li><li>브랜드 컬러 시스템</li><li>응용 디자인</li><li>목업 이미지</li><li>미니 브랜드 가이드</li><li>PNG · JPG · 원본파일 제공</li><li>작업 기간 3일</li></ul>
             <a href="#inquiry" class="pill package-link package-feature-link" data-package="PREMIUM — BRAND IDENTITY">INQUIRE ABOUT PREMIUM <span class="icon-arrow">↓</span></a>
           </article>
         </div>
+      <div class="wrap">
         <div class="services-addon" data-reveal><span class="eyebrow">(04) — ADD-ON</span><p>추가 수정 1회 · 시안 1종 추가 · 목업 1컷 추가 · 빠른 작업(상담 후 진행)</p><span>추가 비용은 상담 및 주문 과정에서 안내합니다.</span></div>
-        <div class="faq" aria-labelledby="faq-heading">
-          <div class="faq-intro" data-reveal><span class="eyebrow">( FAQ )</span><h3 id="faq-heading">GOOD<br><span class="serif">to know.</span></h3></div>
-          <div class="faq-items">
+        <div class="faq-head"><div class="section-meta eyebrow" data-reveal><span>( FAQ )</span><span>GOOD<br>TO KNOW.</span></div><h3 class="wk-title" id="faq-heading" data-reveal>자주 묻는 질문.</h3></div>
+      </div>
+      <div class="faq" role="group" aria-labelledby="faq-heading"><div class="faq-items">
             <details><summary>패키지는 어떻게 선택하나요?<span>+</span></summary><p>로고 1종과 기본 활용을 원한다면 STANDARD, 로고 형태와 컬러까지 정리하고 싶다면 DELUXE, 미니 브랜드 가이드까지 필요하다면 PREMIUM을 추천합니다.</p></details>
             <details><summary>최종 파일은 어떤 형식으로 받나요?<span>+</span></summary><p>모든 패키지에서 PNG, JPG 및 원본파일을 제공합니다. 세부 형식과 사용 목적은 의뢰 시 함께 확인해 주세요.</p></details>
             <details><summary>작업 기간은 언제부터 계산하나요?<span>+</span></summary><p>안내된 1·2·3일은 패키지별 기본 작업 기간입니다. 실제 시작일과 납품 일정은 접수 내용 및 일정 확인 후 협의합니다.</p></details>
             <details><summary>원하는 스타일이나 레퍼런스가 없어도 괜찮나요?<span>+</span></summary><p>네. 브랜드명, 업종, 제품·서비스 성격과 선호하는 분위기를 알려주시면 디자인 방향을 함께 정리합니다.</p></details>
             <details><summary>추가 수정이나 목업도 가능한가요?<span>+</span></summary><p>가능합니다. 추가 수정, 시안, 목업, 빠른 작업은 별도 옵션으로 상담 후 범위와 비용을 안내합니다.</p></details>
-          </div>
-        </div>
-      </div>
+          </div></div>
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-heading">
       <div class="wrap">
@@ -1143,7 +1198,7 @@
 
     // Selected work: brand colour on hover; on touch screens, the pair crossing mid-screen lights up.
     (()=>{
-      const cards=document.querySelectorAll('.wk'),hoverable=window.matchMedia('(hover:hover) and (pointer:fine)');
+      const cards=document.querySelectorAll('.wk,.st'),hoverable=window.matchMedia('(hover:hover) and (pointer:fine)');
       cards.forEach(c=>{c.addEventListener('pointerenter',e=>{if(hoverable.matches&&e.pointerType==='mouse')c.classList.add('is-lit')});c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')c.classList.remove('is-lit')})});
       let q=0;const mid=()=>{q=0;if(hoverable.matches)return;const y=innerHeight/2;cards.forEach(c=>{const b=c.getBoundingClientRect();c.classList.toggle('is-lit',b.top<=y&&b.bottom>y&&b.width>innerWidth*.6)})};
       addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(mid)},{passive:true});mid();
