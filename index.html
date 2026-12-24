@@ -761,6 +761,38 @@
       .inquiry-submit>span{padding:20px var(--pad)}.inquiry-submit-action .inquiry-status{padding:18px var(--pad)}
     }
     @media(prefers-reduced-motion:reduce){.ct:before,.inquiry-form>label:before,.st:before,.package-card:before{transition:none}.ct-go .icon-arrow{animation:none!important}}
+    /* Project detail: same rules */
+    .detail{padding-bottom:0}
+    .dt-hero{color:var(--black)}.dt-hero.lm-yumday,.dt-hero.lm-dayshift{color:#fff}
+    .dt-hero .wrap{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:max(520px,calc(100svh - var(--head)));padding-top:clamp(28px,3vw,52px);padding-bottom:clamp(24px,2.6vw,44px)}
+    .dt-hero .section-meta{align-items:flex-start}.dt-hero .section-meta>span:last-child{text-align:right;white-space:nowrap;line-height:1.55}
+    .dt-logo{flex:1;display:grid;place-items:center;overflow:hidden;padding:24px 0}
+    .dt-logo i{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:var(--c);animation:dt-fill .8s cubic-bezier(.7,0,.15,1) both}
+    .dt-logo svg{width:min(76%,1200px);height:min(46svh,520px);fill:currentColor;animation:dt-rise .9s .3s cubic-bezier(.2,.75,.2,1) both}
+    @keyframes dt-fill{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+    @keyframes dt-rise{from{opacity:0;transform:translateY(22%)}to{opacity:1;transform:none}}
+    .dt-back{align-self:flex-start;padding:10px 0;color:inherit}.dt-back:hover{text-decoration:underline;text-underline-offset:5px}
+    .dt-intro{padding-top:clamp(84px,9vw,150px);padding-bottom:clamp(64px,8vw,130px)}
+    .dt-intro .wk-title{margin-top:0}
+    .dt-intro p{margin:0 0 0 auto;width:50%;font-size:clamp(17px,1.65vw,27px);font-weight:600;line-height:1.6;letter-spacing:-.03em;word-break:keep-all}
+    .dt-grid{display:grid;grid-template-columns:1fr 1fr}
+    .dt-grid figure{margin:0;overflow:hidden;min-width:0;background:#e9e9e8}.dt-grid .is-full{grid-column:1/-1}
+    .dt-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+    @media(hover:hover) and (pointer:fine){.dt-grid figure:hover img{transform:scale(1.03)}}
+    .dt-note{margin:0;padding:clamp(28px,3vw,52px) 0;font-size:14px;line-height:1.7;color:#5f5f5d;word-break:keep-all}
+    .dt-end{border:0}.dt-end .ct{min-height:clamp(240px,30vw,560px);border-top:0}
+    .dt-end .dt-next{align-items:center;justify-content:center;background:#ededeb;color:var(--black)}
+    .dt-next:before{background:var(--c)}
+    .dt-next svg{width:62%;height:44%;max-height:260px;fill:currentColor;transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+    @media(hover:hover) and (pointer:fine){.dt-next:hover svg{transform:scale(1.07)}.dt-end .dt-next.lm-yumday:hover,.dt-end .dt-next.lm-dayshift:hover{color:#fff}}
+    @media(hover:none){.dt-next:before{transform:none}.dt-end .dt-next.lm-yumday,.dt-end .dt-next.lm-dayshift{color:#fff}}
+    @media(max-width:760px){
+      .dt-hero .wrap{min-height:max(440px,72svh)}.dt-logo svg{width:86%;height:34svh}
+      .dt-intro p{width:auto}.dt-intro .wk-title{font-size:clamp(38px,12vw,72px);margin-bottom:36px}
+      .dt-grid{grid-template-columns:1fr}
+      .dt-end .ct:first-child{min-height:150px}
+    }
+    @media(prefers-reduced-motion:reduce){.dt-logo i,.dt-logo svg{animation:none}.dt-grid img,.dt-next svg{transition:none}}
     /* Hero: large logo marquee */
     .hero{min-height:max(100svh,600px)}
     .hero .hero-main{flex:none;padding-top:clamp(20px,3.4svh,54px)}
@@ -937,14 +969,15 @@
     </section>
   </main>
   <main id="detail-view" class="detail" hidden aria-live="polite">
-    <div class="wrap">
-      <div class="detail-nav"><a class="pill outline-dark" href="#work">← ALL PROJECTS</a></div>
-      <div class="detail-head"><div class="tiny eyebrow"><span class="acid serif" style="font-size:27px">(0<span id="detail-count">1</span>)</span><span>SELF-INITIATED CONCEPT PROJECT — 2026</span></div><h1 id="detail-title">NOVEIL</h1></div>
-      <div class="detail-brief"><div class="eyebrow" id="detail-type">FASHION / BRAND IDENTITY</div><p id="detail-text"></p></div>
-      <img id="detail-cover" class="detail-cover" src="assets/noveil-fashion.webp" alt="" fetchpriority="high">
-      <div class="detail-gallery" id="detail-gallery"></div>
-      <div class="detail-ending"><p>이 작업은 STUDIO ORDI가 자체 기획한 가상 브랜드 콘셉트 포트폴리오입니다. 실제 클라이언트 프로젝트가 아닙니다.</p><a class="pill dark" href="#work">BACK TO ALL WORKS <span class="icon-arrow">↗</span></a></div>
-    </div>
+    <div class="dt-hero" id="detail-hero"><div class="wrap">
+      <div class="section-meta eyebrow"><span>(0<span id="detail-count">1</span>) — <span id="detail-type">FASHION / BRAND IDENTITY</span></span><span>SELF-INITIATED<br>CONCEPT PROJECT — 2026</span></div>
+      <div class="dt-logo" id="detail-logo" aria-hidden="true"></div>
+      <a class="dt-back eyebrow" href="#work">← ALL PROJECTS</a>
+    </div></div>
+    <div class="wrap dt-intro"><h1 class="wk-title" id="detail-title">NOVEIL</h1><p id="detail-text"></p></div>
+    <div class="dt-grid" id="detail-gallery"></div>
+    <div class="wrap"><p class="dt-note">이 작업은 STUDIO ORDI가 자체 기획한 가상 브랜드 콘셉트 포트폴리오입니다. 실제 클라이언트 프로젝트가 아닙니다.</p></div>
+    <div class="ct-grid dt-end"><a class="ct" href="#work">ALL WORKS <span class="icon-arrow">←</span></a><a class="ct dt-next" id="detail-next" href="#work"></a></div>
   </main>
   <script>
 
@@ -1204,10 +1237,18 @@
     menuToggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');document.getElementById('site-header').classList.toggle('menu-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');menuToggle.textContent=open?'×':'☰'});
     document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',closeMenu));
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
+    // [image, ratio, full width]: portraits sit in pairs, landscapes run full width.
+    const detailFlow={noveil:[[0,'4/5'],[2,'4/5'],[1,'3/2',1]],ourie:[[0,'4/5'],[2,'4/5'],[1,'3/2',1]],yumday:[[0,'3/2',1],[1,'4/3'],[2,'4/3']],dayshift:[[0,'3/2',1],[1,'4/3'],[2,'4/3'],[3,'3/2',1]],folden:[[0,'3/2',1],[1,'4/3'],[2,'4/3'],[3,'3/2',1]],'nue-stay':[[0,'3/4'],[1,'3/4'],[3,'4/3',1],[2,'3/4'],[4,'3/4'],[5,'3/2',1]]};
     function renderProject(key){const p=projects[key];if(!p)return false;detail.dataset.project=key;
       document.getElementById('detail-title').textContent=p.name;document.getElementById('detail-count').textContent=p.number;document.getElementById('detail-type').textContent=p.type;document.getElementById('detail-text').textContent=p.summary;
-      const cover=document.getElementById('detail-cover');cover.src=p.cover;cover.alt=`${p.name} 브랜드 메인 목업`;
-      const gallery=document.getElementById('detail-gallery');gallery.replaceChildren();p.gallery.forEach(([src,alt])=>{const figure=document.createElement('figure');const image=document.createElement('img');image.src=src;image.alt=alt;image.loading='lazy';figure.append(image);gallery.append(figure)});
+      document.querySelector('.ordi-pointer')?.classList.remove('is-action');const mark=k=>k.split('-')[0],shots=[[p.cover,`${p.name} 브랜드 메인 목업`],...p.gallery];
+      const hero=document.getElementById('detail-hero');hero.className='dt-hero lm-'+mark(key);
+      document.getElementById('detail-logo').innerHTML=`<i></i><svg focusable="false"><use href="#m-${mark(key)}"/></svg>`;
+      const gallery=document.getElementById('detail-gallery');gallery.replaceChildren();
+      detailFlow[key].forEach(([n,ratio,full],i)=>{const figure=document.createElement('figure'),image=document.createElement('img');if(full)figure.className='is-full';figure.style.aspectRatio=ratio;image.alt=shots[n][1];image.loading=i<2?'eager':'lazy';image.src=shots[n][0];figure.append(image);gallery.append(figure)});
+      const order=Object.keys(projects).sort((x,y)=>projects[x].number-projects[y].number),nextKey=order[(order.indexOf(key)+1)%order.length],next=document.getElementById('detail-next');
+      next.href='#project-'+nextKey;next.className='ct dt-next lm-'+mark(nextKey);next.setAttribute('aria-label','다음 작품 '+projects[nextKey].name);
+      next.innerHTML=`<span class="wk-no">NEXT PROJECT</span><svg aria-hidden="true" focusable="false"><use href="#m-${mark(nextKey)}"/></svg><span class="wk-cap">${projects[nextKey].name}</span>`;
       home.hidden=true;detail.hidden=false;document.body.classList.add('project-open');closeMenu();window.scrollTo({top:0,behavior:'auto'});document.title=`${p.name} — STUDIO ORDI`;return true;
     }
     function showHome(target){home.hidden=false;detail.hidden=true;document.body.classList.remove('project-open');document.title='로고 디자인 · 카페 로고 제작 · 브랜드 로고 디자인 | STUDIO ORDI';closeMenu();if(target==='inquiry')setInquiryOpen(true,{animate:false});const y=history.state?.homeY;if(y!=null){window.scrollTo({top:y,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))}else if(target){requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({behavior:'auto',block:'start'}))}else window.scrollTo({top:0,behavior:'auto'})}
