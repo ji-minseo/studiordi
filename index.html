@@ -631,21 +631,24 @@
     }
   
     /* Hero: large logo marquee */
-    .hero{min-height:max(88svh,560px)}
+    .hero{min-height:max(78svh,520px)}
     .hero .hero-main{flex:none;padding-top:clamp(20px,3.4svh,54px)}
     .hero h1.visually-hidden{position:absolute;margin:0}
     .hero .hero-bottom{margin-top:0;padding:clamp(20px,3.2svh,40px) 0 0}
-    .logo-marquee{--u:min(13.2vw,23svh);flex:1;display:flex;align-items:center;overflow:hidden;padding:clamp(24px,4svh,56px) 0}
+    .logo-marquee{--u:min(9.6vw,17svh);flex:1;display:flex;align-items:center;overflow:hidden;padding:clamp(24px,4svh,56px) 0}
     .logo-run{flex:none;display:flex;align-items:center;width:max-content;will-change:transform}
     .logo-marquee *{touch-action:pan-y}
-    .logo-run a{flex:none;display:block;color:#fff;height:calc(var(--u)*var(--s));aspect-ratio:var(--r);margin-right:clamp(84px,11.5vw,234px);transition:color .25s}
+    .logo-run a{flex:none;display:block;color:#fff;height:calc(var(--u)*var(--s));aspect-ratio:var(--r);margin-right:clamp(68px,9.4vw,190px);transition:color .25s}
     .logo-run svg{display:block;width:100%;height:100%;fill:currentColor}
     /* optical: YUMDAY reads wider apart than it measures */
-    .logo-run .lm-noveil,.logo-run .lm-yumday{margin-right:clamp(66px,9.2vw,187px)}
+    .logo-run .lm-noveil,.logo-run .lm-yumday{margin-right:clamp(54px,7.5vw,152px)}
     .logo-marquee{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.logo-marquee.is-dragging{cursor:grabbing}
-    @media(hover:hover) and (pointer:fine){.logo-run a:hover{color:var(--acid)}}
-    .logo-run a:focus-visible{outline:3px solid var(--acid);outline-offset:14px}
-    @media(max-width:760px){.hero{min-height:max(78svh,480px)}.logo-marquee{--u:min(24vw,17svh)}}
+    @media(hover:hover) and (pointer:fine){.logo-run a:hover{color:var(--c)}
+      body:has(.logo-run a:hover) .ordi-pointer.is-action .ordi-pointer-disc{width:62px;height:62px}body:has(.logo-run a:hover) .ordi-pointer-label{font-size:10px}}
+    /* brand colours; NOVEIL, FOLDEN and NUE STAY use their accent because black and navy vanish on this background */
+    .lm-noveil{--c:#e6ff38}.lm-yumday{--c:#ff2a1f}.lm-dayshift{--c:#2456ff}.lm-ourie{--c:#f4a6a4}.lm-folden{--c:#ff6a24}.lm-nue{--c:#f0d9b0}
+    .logo-run a:focus-visible{color:var(--c);outline:3px solid var(--acid);outline-offset:14px}
+    @media(max-width:760px){.hero{min-height:max(68svh,430px)}.logo-marquee{--u:min(18.5vw,13svh)}}
   </style>
   <meta name="naver-site-verification" content="6cad94c060e1f9b5e7594318b588535d8ee04744" />
   <!-- Google Analytics 4: STUDIO ORDI -->
