@@ -711,6 +711,56 @@
       .st-grid{grid-template-columns:1fr}.st{aspect-ratio:1.12}.st h3{font-size:clamp(48px,15.5vw,96px)}.st p{font-size:15px}
       .package-card{padding:24px 20px 28px}.package-card h3{margin:44px 0 12px;font-size:26px}.package-price{font-size:clamp(56px,17vw,96px)}
     }
+    /* Contact and inquiry form: same rules */
+    .contact{padding:clamp(84px,9vw,150px) 0 0}
+    .contact .section-meta{align-items:flex-start}
+    .contact .section-meta span:last-child{text-align:right;line-height:1.55;color:#9a9a97}
+    .contact .inquiry-panel .section-meta span:last-child{color:var(--black)}
+    .contact .wk-title{margin:clamp(20px,3.2vw,48px) 0 clamp(28px,3.4vw,60px);font-size:clamp(38px,5.2vw,90px);font-weight:800;line-height:1.2;letter-spacing:-.05em;font-family:inherit}
+    .ct-lead,.contact .inquiry-heading p{margin:0 0 clamp(56px,7vw,120px);max-width:none;font-size:clamp(16px,1.4vw,23px);font-weight:600;line-height:1.6;letter-spacing:-.03em;word-break:keep-all}
+    .ct-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #3a3a38}
+    .ct{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:clamp(190px,21vw,400px);padding:clamp(18px,1.9vw,34px);border:0;border-radius:0;border-top:1px solid #3a3a38;background:var(--black);color:var(--white);cursor:pointer;text-align:left;white-space:nowrap;font:900 clamp(30px,4vw,76px)/1 'DM Sans',Arial,sans-serif;letter-spacing:-.07em;transition:color .35s .08s}
+    .ct:before,.inquiry-form>label:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--acid);transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.15,1)}
+    .ct .icon-arrow{font-weight:500;letter-spacing:0}
+    .ct-go{background:var(--acid);color:var(--black);border-color:var(--acid)}
+    .ct:before{background:var(--white)}
+    .ct-go[aria-expanded="false"] .icon-arrow{animation:ct-bob 1.6s ease-in-out infinite}
+    @keyframes ct-bob{50%{transform:translateY(.16em)}}
+    .ct:focus-visible{outline:3px solid var(--white);outline-offset:-6px}.ct-go:focus-visible{outline-color:var(--black)}
+    @media(hover:hover) and (pointer:fine){.ct:hover:not(:disabled){color:var(--black)}.ct:hover:not(:disabled):before{transform:none}}
+    .inquiry-full,.inquiry-full:not(.is-open){margin-top:0;border-radius:0}
+    .inquiry-full{background:var(--acid);padding-top:clamp(84px,9vw,150px)}
+    .inquiry-form{--in:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));margin:0;gap:0;border-bottom:1px solid var(--black)}
+    .inquiry-form>label{position:relative;isolation:isolate;overflow:hidden;gap:clamp(12px,1.4vw,24px);padding:clamp(18px,1.7vw,30px) clamp(18px,1.9vw,34px) clamp(20px,2vw,36px);border-top:1px solid var(--black);font-size:clamp(13px,1vw,16px);letter-spacing:0}
+    .inquiry-form>label:nth-of-type(odd),.inquiry-form>label.full{padding-left:var(--in)}
+    .inquiry-form>label:nth-of-type(even){padding-right:var(--in)}
+    .inquiry-form>label.full{padding-right:var(--in)}
+    .inquiry-form>label:nth-of-type(even):not(.full){border-left:1px solid var(--black)}
+    .inquiry-form>label:before{background:var(--white)}
+    .inquiry-form>label:focus-within:before{transform:none}
+    .inquiry-form>label>input,.inquiry-form>label>select,.inquiry-form>label>textarea{padding:0;border:0;border-radius:0;background:transparent;color:var(--black);font-family:inherit;font-size:clamp(17px,1.75vw,32px);font-weight:700;line-height:1.45;letter-spacing:-.04em;text-overflow:ellipsis}
+    .inquiry-form>label>:is(input,select,textarea):focus{outline:0}
+    .inquiry-form>label:focus-within{outline:3px solid var(--black);outline-offset:-3px}
+    .inquiry-form>label>select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:1.4em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23070707' stroke-width='2'%3E%3Cpath d='M3 7l7 7 7-7'/%3E%3C/svg%3E") no-repeat right center/.8em}
+    .inquiry-form>label>select option{background:#fff;color:#070707;font-size:16px}
+    .inquiry-form ::placeholder{color:#5f6b1c;opacity:1}
+    .inquiry-submit{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;border-top:1px solid var(--black)}
+    .inquiry-submit>span{padding:clamp(18px,1.9vw,34px) clamp(18px,1.9vw,34px) clamp(18px,1.9vw,34px) var(--in);max-width:none;font-size:clamp(13px,1vw,16px);color:var(--black)}
+    .inquiry-submit-action{display:flex;flex-direction:column;align-items:stretch;gap:0}
+    .inquiry-submit-action .inquiry-status{flex:none;max-width:none;padding:18px clamp(18px,1.9vw,34px);text-align:left;font-size:15px;font-weight:600;color:var(--black)}
+    .inquiry-submit-action .inquiry-status:empty{display:none}
+    .inquiry-submit-action .inquiry-status.is-error{color:#7d1a10}
+    .inquiry-submit-action button.ct{width:100%;border:0;flex:1 0 auto}.inquiry-submit-action button.ct:not(:hover){color:var(--acid)}
+    .inquiry-submit-action #inquiry-send.is-sent{color:var(--acid)!important}.inquiry-submit-action #inquiry-send.is-sent:before{display:none}
+    .contact .inquiry-full .footer{margin-top:0;padding:clamp(40px,4vw,70px) 0 clamp(28px,3vw,48px)}
+    @media(max-width:760px){
+      .contact .wk-title{font-size:clamp(28px,9vw,54px)}
+      .ct-grid,.inquiry-form,.inquiry-submit{grid-template-columns:1fr}
+      .ct{min-height:150px;padding:20px;font-size:clamp(28px,9.2vw,64px)}
+      .contact .inquiry-form>label:nth-of-type(n){padding:18px var(--pad) 20px;border-left:0}
+      .inquiry-submit>span{padding:20px var(--pad)}.inquiry-submit-action .inquiry-status{padding:18px var(--pad)}
+    }
+    @media(prefers-reduced-motion:reduce){.ct:before,.inquiry-form>label:before,.st:before,.package-card:before{transition:none}.ct-go .icon-arrow{animation:none!important}}
     /* Hero: large logo marquee */
     .hero{min-height:max(100svh,600px)}
     .hero .hero-main{flex:none;padding-top:clamp(20px,3.4svh,54px)}
@@ -856,14 +906,14 @@
     </section>
     <section class="contact" id="contact" aria-labelledby="contact-heading">
       <div class="wrap">
-        <div class="section-meta eyebrow" data-reveal><span>(06) — GET IN TOUCH</span><span>NEW IDEAS ARE WELCOME</span></div>
-        <h2 class="contact-title display" id="contact-heading" data-reveal>HAVE A<br>PROJECT <em>IN</em><br>MIND<span class="acid">?</span></h2>
-        <div class="contact-bottom" data-reveal><p>당신의 브랜드에 필요한 다음 장면을 함께 고민해요.<br>로고 디자인, 카페 로고 제작, 브랜드 아이덴티티 작업을 문의해 주세요.</p><div class="contact-actions"><a href="#inquiry" class="pill light glow-cta" id="contact-project-toggle" aria-expanded="false" aria-controls="inquiry">START A PROJECT <span class="icon-arrow">↓</span></a><a href="mailto:ordi.studiordi@gmail.com?subject=STUDIO%20ORDI%20%EB%94%94%EC%9E%90%EC%9D%B8%20%EB%AC%B8%EC%9D%98" class="pill outline-light">EMAIL US <span class="icon-arrow">→</span></a></div></div>
+        <div class="section-meta eyebrow" data-reveal><span>(06) — GET IN TOUCH</span><span>HAVE A PROJECT<br>IN MIND?</span></div>
+        <h2 class="wk-title" id="contact-heading" data-reveal>브랜드의 다음 장면,<br>함께 고민해요.</h2>
+        <p class="ct-lead" data-reveal>로고 디자인, 카페 로고 제작, 브랜드 아이덴티티 작업을 문의해 주세요.</p>
       </div>
+      <div class="ct-grid"><a href="#inquiry" class="ct ct-go" id="contact-project-toggle" aria-expanded="false" aria-controls="inquiry">START A PROJECT <span class="icon-arrow">↓</span></a><a href="mailto:ordi.studiordi@gmail.com?subject=STUDIO%20ORDI%20%EB%94%94%EC%9E%90%EC%9D%B8%20%EB%AC%B8%EC%9D%98" class="ct">EMAIL US <span class="icon-arrow">→</span></a></div>
       <div class="inquiry-full" id="inquiry-shell">
-        <div class="wrap">
         <section class="inquiry-panel" id="inquiry" aria-labelledby="inquiry-heading" hidden>
-          <div class="inquiry-heading"><span class="eyebrow acid">(07) — NEW PROJECT</span><h3 id="inquiry-heading">TELL US <em class="serif">your story.</em></h3><p>브랜드에 관한 몇 가지 이야기를 들려주세요.<br>폼을 제출하면 스튜디오 오디에 문의가 접수됩니다.</p></div>
+          <div class="wrap inquiry-heading"><div class="section-meta eyebrow"><span>(07) — NEW PROJECT</span><span>TELL US<br>YOUR STORY.</span></div><h3 class="wk-title" id="inquiry-heading">브랜드 이야기를<br>들려주세요.</h3><p>폼을 제출하면 스튜디오 오디에 문의가 접수됩니다.</p></div>
           <form id="inquiry-form" class="inquiry-form" action="https://formsubmit.co/ordi.studiordi@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="STUDIO ORDI — NEW PROJECT INQUIRY">
             <input type="hidden" name="_template" value="table">
@@ -877,9 +927,10 @@
             <label class="full">원하는 디자인 방향 *<textarea name="direction" required maxlength="2000" rows="4" placeholder="예: 미니멀하고 세련된 분위기, 독특한 타이포 중심의 로고"></textarea></label>
             <label class="full">레퍼런스 링크 (선택)<input name="reference" type="url" maxlength="500" placeholder="https://... (없으면 비워두세요)"></label>
             <label class="full">추가 요청 · 피하고 싶은 스타일 · 일정 (선택)<textarea name="notes" maxlength="2000" rows="3" placeholder="원하지 않는 색상이나 스타일, 희망 납기 등을 알려주세요."></textarea></label>
-            <div class="inquiry-submit"><span>제출 정보는 FormSubmit을 통해 오디의 이메일로 전달됩니다. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">서비스 개인정보 정책 ↗</a></span><div class="inquiry-submit-action"><p id="inquiry-status" class="inquiry-status" role="status" aria-live="polite"></p><button id="inquiry-send" class="pill light" type="submit">SEND INQUIRY ↗</button></div></div>
+            <div class="inquiry-submit"><span>제출 정보는 FormSubmit을 통해 오디의 이메일로 전달됩니다. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">서비스 개인정보 정책 ↗</a></span><div class="inquiry-submit-action"><p id="inquiry-status" class="inquiry-status" role="status" aria-live="polite"></p><button id="inquiry-send" class="ct" type="submit">SEND INQUIRY ↗</button></div></div>
           </form>
         </section>
+        <div class="wrap">
         <footer class="footer"><a href="#top" class="logo" aria-label="Studio Ordi 맨 위로"><img src="assets/ordi-logo.png" width="108" height="45" alt="ordi."></a><span class="copyright">© 2026 STUDIO ORDI.</span><div class="footer-nav"><a href="#work">WORK</a><a href="#studio">ABOUT</a><a href="#top">BACK TO TOP ↑</a></div></footer>
         </div>
       </div>
@@ -910,7 +961,7 @@
       ordiPointer.classList.add('is-visible');
       ordiPointer.classList.toggle('is-action',Boolean(target?.closest(actionSelector)));
       // White on dark sections; black on white/neon. Hover stays fluorescent yellow.
-      const darkArea=Boolean(target?.closest('.hero,.contact,.site-header,.mobile-nav,.identity-strip'));
+      const darkArea=!target?.closest('.inquiry-full.is-open,.ct')&&Boolean(target?.closest('.hero,.contact,.site-header,.mobile-nav,.identity-strip'));
       ordiPointer.classList.toggle('is-on-dark',darkArea);
       document.documentElement.classList.add('ordi-pointer-enabled');
     }
